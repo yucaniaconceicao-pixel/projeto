@@ -1,0 +1,1764 @@
+<tw-storydata name="Projeto Modelo" startnode="1" creator="Twine" creator-version="2.12.1" format="SugarCube" format-version="2.37.3" ifid="0631DAB2-F593-4FEE-BB15-AA0DE3DB5700" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css"></style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Início importa biblioteca Three */
+
+var threeScript = document.createElement('script');
+threeScript.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+document.head.appendChild(threeScript);
+
+/* Fim importa biblioteca Three */
+
+</script><tw-passagedata pid="1" name="p1" tags="" position="950,50" size="100,100">
+</tw-passagedata><tw-passagedata pid="2" name="p2" tags="" position="950,200" size="100,100">&lt;style&gt;
+  #p2-root {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    background: #111;
+    overflow: hidden;
+    color: #fff;
+    font-family: inherit;
+  }
+
+  #p2-scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+  }
+
+  #p2-scene img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+    display: block;
+  }
+
+  #p2-img-burned {
+    /* clip-path aplicado dinamicamente pelo JS */
+  }
+
+  #p2-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0%;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+    transform: translateX(-1px);
+    pointer-events: none;
+  }
+
+  #p2-text {
+    position: absolute;
+    top: clamp(24px, 6vh, 60px);
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: min(90vw, 720px);
+    text-align: center;
+    font-size: clamp(1.05rem, 2.6vw, 1.6rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75), 0 0 3px rgba(0, 0, 0, 0.5);
+    padding: 0 16px;
+    pointer-events: none;
+  }
+
+  #p2-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: clamp(16px, 3vw, 28px);
+    padding-bottom: max(clamp(16px, 3vw, 28px), env(safe-area-inset-bottom, 16px));
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 2vh, 20px);
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.65) 0%,
+      rgba(0, 0, 0, 0.35) 60%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  .p2-slider-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2vw, 18px);
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .p2-label {
+    font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  #p2-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.30);
+    outline: none;
+    cursor: pointer;
+    min-width: 80px;
+    touch-action: manipulation;
+    margin: 0;
+  }
+
+  #p2-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+  }
+
+  #p2-slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+  }
+
+  #p2-slider::-moz-range-track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+  }
+
+  .p2-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    gap: 12px;
+  }
+
+  .p2-nav-slot a {
+    display: inline-block;
+    padding: 0.65em 1.5em;
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffffff !important;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+    letter-spacing: 0.06em;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .p2-nav-slot a:hover {
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff !important;
+  }
+
+  .p2-nav-slot a:active {
+    transform: scale(0.97);
+  }
+
+  @media (max-width: 480px) {
+    .p2-slider-row {
+      gap: 8px;
+    }
+    #p2-slider::-webkit-slider-thumb {
+      width: 24px;
+      height: 24px;
+    }
+    #p2-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+    }
+    .p2-nav-slot a {
+      padding: 0.55em 1.1em;
+    }
+  }
+&lt;/style&gt;
+
+&lt;div id=&quot;p2-root&quot;&gt;
+  &lt;div id=&quot;p2-scene&quot;&gt;
+    &lt;img
+      id=&quot;p2-img-healthy&quot;
+      src=&quot;https://cdn.leonardo.ai/users/11291531-75d4-42ca-83b7-682a6ac59a5f/generations/1f18aa2d-c526-6b40-b5cb-632a9cf38f17/lucid-origin_MAGE_1_%E2%80%94_BEFORE_Living_Forest_Purpose_This_image_is_part_of_a_before-and-after-0.jpg&quot;
+      alt=&quot;Floresta saudável&quot;
+      draggable=&quot;false&quot;
+    &gt;
+    &lt;img
+      id=&quot;p2-img-burned&quot;
+      src=&quot;https://cdn.leonardo.ai/users/11291531-75d4-42ca-83b7-682a6ac59a5f/generations/1f18aa30-bcb9-6630-8ec6-99968375b72f/lucid-origin_IMAGE_2_%E2%80%94_AFTER_Burned_Forest_Purpose_This_image_is_the_after_version_of_the_p-0.jpg&quot;
+      alt=&quot;Floresta queimada&quot;
+      draggable=&quot;false&quot;
+    &gt;
+    &lt;div id=&quot;p2-divider&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div id=&quot;p2-text&quot;&gt;Há mudanças que só a natureza consegue contar.&lt;/div&gt;
+
+  &lt;div id=&quot;p2-controls&quot;&gt;
+    &lt;div class=&quot;p2-slider-row&quot;&gt;
+      &lt;span class=&quot;p2-label&quot;&gt;SAUDÁVEL&lt;/span&gt;
+      &lt;input
+        id=&quot;p2-slider&quot;
+        type=&quot;range&quot;
+        min=&quot;0&quot;
+        max=&quot;100&quot;
+        value=&quot;0&quot;
+        step=&quot;0.1&quot;
+        aria-label=&quot;Comparação antes/depois&quot;
+      &gt;
+      &lt;span class=&quot;p2-label&quot;&gt;QUEIMADA&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;p2-nav-row&quot;&gt;
+      &lt;div class=&quot;p2-nav-slot&quot;&gt;[[VOLTAR-&gt;p1]]&lt;/div&gt;
+      &lt;div class=&quot;p2-nav-slot&quot;&gt;[[AVANÇAR-&gt;p3]]&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;&lt;script&gt;&gt;
+$(document).one(&quot;:passageend&quot;, function () {
+
+  var root = document.getElementById(&quot;p2-root&quot;);
+  if (!root) { return; }
+
+  var burnedImg = document.getElementById(&quot;p2-img-burned&quot;);
+  var divider   = document.getElementById(&quot;p2-divider&quot;);
+  var slider    = document.getElementById(&quot;p2-slider&quot;);
+
+  var disposed = false;
+
+  /* Preserva o overflow original do body e esconde-o enquanto p2 está ativo */
+  var prevBodyOverflow = document.body.style.overflow;
+  document.body.style.overflow = &quot;hidden&quot;;
+
+  /* ---------------- ÁUDIO ---------------- */
+  var AUDIO_URL = &quot;https://cdn.pixabay.com/audio/2025/02/03/audio_7599bcb342.mp3&quot;;
+  var audio = null;
+  var audioActive = false;
+  var interactionListenersAttached = false;
+
+  function onFirstInteraction() {
+    if (disposed || !audio) { detachInteractionListeners(); return; }
+    if (audioActive) { detachInteractionListeners(); return; }
+
+    var p = audio.play();
+    if (p &amp;&amp; typeof p.then === &quot;function&quot;) {
+      p.then(function () {
+        audioActive = true;
+        detachInteractionListeners();
+      }).catch(function () {
+        /* continua bloqueado; mantém listeners */
+      });
+    } else {
+      audioActive = true;
+      detachInteractionListeners();
+    }
+  }
+
+  function attachInteractionListeners() {
+    if (interactionListenersAttached) { return; }
+    interactionListenersAttached = true;
+    document.addEventListener(&quot;click&quot;, onFirstInteraction);
+    document.addEventListener(&quot;touchstart&quot;, onFirstInteraction, { passive: true });
+    document.addEventListener(&quot;keydown&quot;, onFirstInteraction);
+  }
+
+  function detachInteractionListeners() {
+    if (!interactionListenersAttached) { return; }
+    interactionListenersAttached = false;
+    document.removeEventListener(&quot;click&quot;, onFirstInteraction);
+    document.removeEventListener(&quot;touchstart&quot;, onFirstInteraction);
+    document.removeEventListener(&quot;keydown&quot;, onFirstInteraction);
+  }
+
+  function initAudio() {
+    audio = new Audio(AUDIO_URL);
+    audio.loop = true;
+    audio.preload = &quot;auto&quot;;
+    audio.volume = 1;
+
+    var p = audio.play();
+    if (p &amp;&amp; typeof p.then === &quot;function&quot;) {
+      p.then(function () {
+        audioActive = true;
+      }).catch(function () {
+        /* Autoplay bloqueado — fica à espera da primeira interação */
+        attachInteractionListeners();
+      });
+    } else {
+      audioActive = true;
+    }
+  }
+
+  /* ---------------- SLIDER ---------------- */
+  function updateFromSlider(v) {
+    var percent = Math.max(0, Math.min(100, Number(v) || 0));
+
+    if (burnedImg) {
+      var clip = &quot;inset(0 &quot; + (100 - percent) + &quot;% 0 0)&quot;;
+      burnedImg.style.clipPath = clip;
+      burnedImg.style.webkitClipPath = clip;
+    }
+    if (divider) {
+      divider.style.left = percent + &quot;%&quot;;
+    }
+    if (audio) {
+      audio.volume = Math.max(0, 1 - percent / 100);
+    }
+  }
+
+  function onSliderInput(e) {
+    updateFromSlider(e.target.value);
+  }
+
+  function initSlider() {
+    if (!slider) { return; }
+    slider.addEventListener(&quot;input&quot;, onSliderInput);
+    slider.addEventListener(&quot;change&quot;, onSliderInput);
+    updateFromSlider(slider.value);
+  }
+
+  /* ---------------- CLEANUP ---------------- */
+  function cleanup() {
+    if (disposed) { return; }
+    disposed = true;
+
+    detachInteractionListeners();
+
+    if (slider) {
+      slider.removeEventListener(&quot;input&quot;, onSliderInput);
+      slider.removeEventListener(&quot;change&quot;, onSliderInput);
+    }
+
+    if (audio) {
+      try { audio.pause(); } catch (e) {}
+      try {
+        audio.removeAttribute(&quot;src&quot;);
+        audio.load();
+      } catch (e) {}
+      audio = null;
+    }
+
+    document.body.style.overflow = prevBodyOverflow;
+  }
+
+  /* ---------------- ARRANQUE ---------------- */
+  $(document).one(&quot;:passagestart&quot;, cleanup);
+
+  initSlider();
+  initAudio();
+});
+&lt;&lt;/script&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="p3" tags="" position="950,375" size="100,100"></tw-passagedata></tw-storydata>
+
+<tw-storydata name="Estrutura Ramificada." startnode="1" creator="Twine" creator-version="2.12.1" format="SugarCube" format-version="2.37.3" ifid="2962998F-CF20-4047-AC34-9FCF3FB3C18E" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css"></style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Início importa biblioteca Three */
+
+var threeScript = document.createElement('script');
+threeScript.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+document.head.appendChild(threeScript);
+
+/* Fim importa biblioteca Three */
+
+</script><tw-passagedata pid="1" name="p1" tags="" position="750,250" size="100,100">&lt;style&gt;
+#p1-scene {
+  position: fixed; top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #120d08;
+  overflow: hidden;
+  z-index: 10;
+}
+#p1-scene canvas { display: block; }
+body.p1-active { overflow: hidden; }
+
+#p1-choices {
+  position: fixed;
+  bottom: 28px; left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  z-index: 30;
+  pointer-events: none;
+  flex-wrap: wrap;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+#p1-choices span { display: inline-block; pointer-events: auto; }
+#p1-choices a.link-internal,
+#p1-choices a {
+  display: inline-block;
+  padding: 12px 26px;
+  background: rgba(20, 15, 10, 0.88);
+  color: #f0dcc0 !important;
+  border: 1px solid rgba(240, 220, 192, 0.45);
+  border-radius: 3px;
+  text-decoration: none !important;
+  font-family: Georgia, &#39;Times New Roman&#39;, serif;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, border-color 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+#p1-choices a:hover {
+  background: rgba(60, 40, 25, 0.95);
+  border-color: rgba(240, 220, 192, 0.85);
+}
+
+#p1-audio-hint {
+  position: fixed;
+  top: 20px; left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  background: rgba(20, 15, 10, 0.82);
+  color: #f0dcc0;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  border-radius: 3px;
+  z-index: 35;
+  cursor: pointer;
+  pointer-events: auto;
+  border: 1px solid rgba(240, 220, 192, 0.3);
+  letter-spacing: 0.5px;
+}
+#p1-audio-hint.hidden { display: none; }
+
+#p1-journal-modal {
+  position: fixed; top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: rgba(8, 6, 3, 0.88);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 25;
+  padding: 20px;
+  box-sizing: border-box;
+}
+#p1-journal-modal.active { display: flex; }
+#p1-journal-paper {
+  background: #ece0c8;
+  padding: 45px 55px;
+  max-width: 700px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.75);
+  font-family: Georgia, &#39;Times New Roman&#39;, serif;
+  color: #1a1612;
+  box-sizing: border-box;
+}
+#p1-journal-paper .kicker {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  border-top: 3px solid #1a1612;
+  border-bottom: 1px solid #1a1612;
+  padding: 7px 0;
+  margin-bottom: 18px;
+  font-weight: bold;
+}
+#p1-journal-paper h1 {
+  font-size: 32px;
+  line-height: 1.15;
+  margin: 0 0 20px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+#p1-journal-close {
+  display: block;
+  margin-top: 24px;
+  padding: 9px 20px;
+  background: #1a1612;
+  color: #ece0c8;
+  border: none;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+#p1-journal-close:hover { background: #3a2f25; }
+
+@media (max-width: 600px) {
+  #p1-choices { bottom: 16px; gap: 12px; }
+  #p1-choices a { padding: 10px 16px; font-size: 13px; }
+  #p1-journal-paper { padding: 28px 24px; }
+  #p1-journal-paper h1 { font-size: 24px; }
+}
+</tw-passagedata><tw-passagedata pid="2" name="p2_cenarioA" tags="" position="625,400" size="100,100">&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Shrikhand&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+&lt;style&gt;
+#p2-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #0d1f12;
+    overflow: hidden;
+}
+
+#p2-canvas-container {
+    position: absolute;
+    inset: 0;
+}
+#p2-canvas-container canvas {
+    display: block;
+}
+
+#p2-text {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 85%;
+    width: 85%;
+    text-align: center;
+    font-family: &#39;Caveat&#39;, cursive;
+    font-size: clamp(1.2rem, 3.2vw, 2.4rem);
+    font-weight: 600;
+    color: rgba(240, 245, 235, 0.92);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 0 4px rgba(0, 0, 0, 0.9);
+    line-height: 1.4;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#p2-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    animation: p2-blink 0.7s step-end infinite;
+}
+@keyframes p2-blink {
+    50% { opacity: 0; }
+}
+
+#p2-nav {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    z-index: 6;
+}
+#p2-nav.p2-visible {
+    opacity: 1;
+}
+
+#p2-nav .link-internal {
+    display: inline-block;
+    padding: 1rem 2.2rem;
+    background: #FFC700;
+    color: #034325;
+    font-family: &#39;Shrikhand&#39;, cursive;
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    border-radius: 50px;
+    border: 3px solid #034325;
+    text-decoration: none;
+    pointer-events: none;
+    transition: background 0.3s ease, color 0.3s ease,
+                transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+#p2-nav.p2-visible .link-internal {
+    pointer-events: auto;
+}
+#p2-nav .link-internal:hover,
+#p2-nav .link-internal:focus {
+    background: #FF1493;
+    color: #FFE600;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    outline: none;
+}
+&lt;/style&gt;
+
+&lt;div id=&quot;p2-scene&quot;&gt;
+    &lt;div id=&quot;p2-canvas-container&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;p2-text&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;p2-nav&quot;&gt;[[AVANÇAR →-&gt;p4]]&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;&lt;script&gt;&gt;
+$(document).one(&quot;:passageend&quot;, function () {
+    // Limpeza defensiva de qualquer cena anterior
+    if (typeof window._p2_cleanup === &quot;function&quot;) {
+        try { window._p2_cleanup(); } catch (e) { console.warn(&quot;[p2_cenarioA] cleanup prévio:&quot;, e); }
+        window._p2_cleanup = null;
+    }
+
+    var container = document.getElementById(&quot;p2-canvas-container&quot;);
+    var textEl = document.getElementById(&quot;p2-text&quot;);
+    var navEl = document.getElementById(&quot;p2-nav&quot;);
+    if (!container || !textEl || !navEl) { return; }
+
+    var disposed = false;
+    var threeWaitId = null;
+    var threeStart = Date.now();
+    var animationId = null;
+    var resizeObserver = null;
+    var typewriterTimeout = null;
+    var audioEl = null;
+    var audioUnlockHandler = null;
+    var scene = null, camera = null, renderer = null, clock = null;
+    var cameraBasePos = null;
+    var lastW = 0, lastH = 0;
+    var mouseTarget = { x: 0, y: 0 };
+    var mouseCurrent = { x: 0, y: 0 };
+    var turbineBlades = [];
+    var swayObjects = [];
+
+    function onPointerMove(e) {
+        var cx = window.innerWidth / 2;
+        var cy = window.innerHeight / 2;
+        var px, py;
+        if (e.touches &amp;&amp; e.touches[0]) {
+            px = e.touches[0].clientX;
+            py = e.touches[0].clientY;
+        } else {
+            px = e.clientX;
+            py = e.clientY;
+        }
+        if (cx === 0 || cy === 0) { return; }
+        mouseTarget.x = (px - cx) / cx;
+        mouseTarget.y = (py - cy) / cy;
+    }
+
+    function handleResize() {
+        if (!container || !renderer || !camera) { return; }
+        var w = container.clientWidth;
+        var h = container.clientHeight;
+        if (w === 0 || h === 0) { return; }
+        if (w === lastW &amp;&amp; h === lastH) { return; }
+        lastW = w; lastH = h;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+    }
+
+    function cleanup() {
+        if (disposed) { return; }
+        disposed = true;
+
+        if (threeWaitId) { clearTimeout(threeWaitId); threeWaitId = null; }
+        if (animationId) { cancelAnimationFrame(animationId); animationId = null; }
+        if (typewriterTimeout) { clearTimeout(typewriterTimeout); typewriterTimeout = null; }
+
+        if (resizeObserver) { resizeObserver.disconnect(); resizeObserver = null; }
+        window.removeEventListener(&quot;resize&quot;, handleResize);
+
+        window.removeEventListener(&quot;mousemove&quot;, onPointerMove);
+        window.removeEventListener(&quot;touchmove&quot;, onPointerMove);
+
+        if (audioUnlockHandler) {
+            document.removeEventListener(&quot;click&quot;, audioUnlockHandler);
+            document.removeEventListener(&quot;touchstart&quot;, audioUnlockHandler);
+            document.removeEventListener(&quot;keydown&quot;, audioUnlockHandler);
+            audioUnlockHandler = null;
+        }
+        if (audioEl) {
+            try {
+                audioEl.pause();
+                audioEl.removeAttribute(&quot;src&quot;);
+                audioEl.load();
+            } catch (e) {}
+            if (audioEl.parentNode) { audioEl.parentNode.removeChild(audioEl); }
+            audioEl = null;
+        }
+
+        if (scene) {
+            scene.traverse(function (obj) {
+                if (obj.geometry) { obj.geometry.dispose(); }
+                if (obj.material) {
+                    var mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                    mats.forEach(function (m) {
+                        if (m.map) { m.map.dispose(); }
+                        m.dispose();
+                    });
+                }
+            });
+            scene = null;
+        }
+
+        if (renderer) {
+            if (renderer.domElement &amp;&amp; renderer.domElement.parentNode) {
+                renderer.domElement.parentNode.removeChild(renderer.domElement);
+            }
+            renderer.dispose();
+            renderer = null;
+        }
+
+        turbineBlades = [];
+        swayObjects = [];
+
+        if (window._p2_cleanup === cleanup) { window._p2_cleanup = null; }
+    }
+
+    window._p2_cleanup = cleanup;
+    $(document).one(&quot;:passagestart.p2scenario&quot;, cleanup);
+
+    // ---------- ÁUDIO ----------
+    audioEl = document.createElement(&quot;audio&quot;);
+    audioEl.loop = true;
+    audioEl.volume = 0.3;
+    audioEl.preload = &quot;auto&quot;;
+    audioEl.src = &quot;URL_DIRETO_DO_AUDIO_MP3&quot;;
+    audioEl.style.display = &quot;none&quot;;
+    audioEl.addEventListener(&quot;error&quot;, function () {
+        console.warn(&quot;[p2_cenarioA] Áudio não carregou. Substitui URL_DIRETO_DO_AUDIO_MP3 por um URL MP3 válido.&quot;);
+    });
+    container.appendChild(audioEl);
+
+    (function startAudio() {
+        var p = null;
+        try { p = audioEl.play(); } catch (e) { p = null; }
+        if (p &amp;&amp; typeof p.catch === &quot;function&quot;) {
+            p.catch(function () {
+                if (disposed || !audioEl) { return; }
+                audioUnlockHandler = function () {
+                    if (disposed || !audioEl) { return; }
+                    try { audioEl.play().catch(function () {}); } catch (e) {}
+                    document.removeEventListener(&quot;click&quot;, audioUnlockHandler);
+                    document.removeEventListener(&quot;touchstart&quot;, audioUnlockHandler);
+                    document.removeEventListener(&quot;keydown&quot;, audioUnlockHandler);
+                    audioUnlockHandler = null;
+                };
+                document.addEventListener(&quot;click&quot;, audioUnlockHandler);
+                document.addEventListener(&quot;touchstart&quot;, audioUnlockHandler);
+                document.addEventListener(&quot;keydown&quot;, audioUnlockHandler);
+            });
+        }
+    })();
+
+    // ---------- TYPEWRITER ----------
+    (function startTypewriter() {
+        var fullText = &quot;«Neste futuro, as decisões privilegiaram a recuperação dos ecossistemas e a convivência entre natureza e comunidade. A paisagem tornou-se mais resiliente às alterações climáticas, preservando a biodiversidade e melhorando a qualidade de vida.»&quot;;
+
+        var textNode = document.createTextNode(&quot;&quot;);
+        var cursor = document.createElement(&quot;span&quot;);
+        cursor.id = &quot;p2-cursor&quot;;
+        cursor.textContent = &quot;▌&quot;;
+
+        textEl.textContent = &quot;&quot;;
+        textEl.appendChild(textNode);
+        textEl.appendChild(cursor);
+
+        var i = 0;
+
+        function step() {
+            if (disposed) { return; }
+            if (i &gt;= fullText.length) {
+                if (cursor.parentNode) { cursor.parentNode.removeChild(cursor); }
+                typewriterTimeout = setTimeout(function () {
+                    if (disposed || !navEl) { return; }
+                    navEl.classList.add(&quot;p2-visible&quot;);
+                }, 500);
+                return;
+            }
+            var ch = fullText.charAt(i);
+            i++;
+            textNode.nodeValue = fullText.substring(0, i);
+
+            var delay = 50;
+            if (&quot;.!?&quot;.indexOf(ch) &gt;= 0) { delay = 400; }
+            else if (&quot;,;:&quot;.indexOf(ch) &gt;= 0) { delay = 220; }
+            else if (ch === &quot;«&quot; || ch === &quot;»&quot;) { delay = 150; }
+
+            typewriterTimeout = setTimeout(step, delay);
+        }
+
+        typewriterTimeout = setTimeout(step, 2500);
+    })();
+
+    // ---------- LISTENERS DE CURSOR ----------
+    window.addEventListener(&quot;mousemove&quot;, onPointerMove);
+    window.addEventListener(&quot;touchmove&quot;, onPointerMove, { passive: true });
+
+    // ---------- THREE.JS ----------
+    function waitForThree() {
+        if (disposed) { return; }
+        if (typeof THREE !== &quot;undefined&quot;) { buildScene(); return; }
+        if (Date.now() - threeStart &gt; 10000) {
+            console.error(&quot;[p2_cenarioA] THREE indisponível após 10 s — cena 3D não construída.&quot;);
+            return;
+        }
+        threeWaitId = setTimeout(waitForThree, 50);
+    }
+
+    function buildScene() {
+        if (disposed) { return; }
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0d1f12);
+        scene.fog = new THREE.Fog(0x0d1f12, 40, 120);
+
+        var w = container.clientWidth || window.innerWidth;
+        var h = container.clientHeight || window.innerHeight;
+
+        camera = new THREE.PerspectiveCamera(55, w / h, 0.1, 400);
+        camera.position.set(0, 9, 26);
+        camera.lookAt(0, 3, -10);
+        cameraBasePos = camera.position.clone();
+
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+        lastW = w; lastH = h;
+
+        // --- Iluminação ---
+        var ambient = new THREE.AmbientLight(0x88aa88, 0.55);
+        scene.add(ambient);
+
+        var sun = new THREE.DirectionalLight(0xffe0b0, 1.15);
+        sun.position.set(25, 40, 15);
+        sun.castShadow = true;
+        sun.shadow.mapSize.width = 1024;
+        sun.shadow.mapSize.height = 1024;
+        sun.shadow.camera.left = -45;
+        sun.shadow.camera.right = 45;
+        sun.shadow.camera.top = 45;
+        sun.shadow.camera.bottom = -45;
+        sun.shadow.camera.near = 1;
+        sun.shadow.camera.far = 130;
+        scene.add(sun);
+
+        var fill = new THREE.DirectionalLight(0x5588aa, 0.35);
+        fill.position.set(-20, 25, -10);
+        scene.add(fill);
+
+        // --- Terreno ---
+        var ground = new THREE.Mesh(
+            new THREE.PlaneGeometry(220, 220),
+            new THREE.MeshStandardMaterial({ color: 0x1a3a1a, roughness: 0.95, metalness: 0 })
+        );
+        ground.rotation.x = -Math.PI / 2;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        // --- Textura procedural de vegetação (canvas) ---
+        function makeVegetationTexture(baseColor, spotColor) {
+            var cvs = document.createElement(&quot;canvas&quot;);
+            cvs.width = 128; cvs.height = 128;
+            var ctx = cvs.getContext(&quot;2d&quot;);
+            ctx.fillStyle = baseColor;
+            ctx.fillRect(0, 0, 128, 128);
+            for (var k = 0; k &lt; 90; k++) {
+                ctx.fillStyle = spotColor;
+                var r = 2 + Math.random() * 4;
+                ctx.beginPath();
+                ctx.arc(Math.random() * 128, Math.random() * 128, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            var tex = new THREE.CanvasTexture(cvs);
+            tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(2, 2);
+            return tex;
+        }
+
+        var texA = makeVegetationTexture(&quot;#3a7a3a&quot;, &quot;#5a9a5a&quot;);
+        var texB = makeVegetationTexture(&quot;#4a8a4a&quot;, &quot;#2a5a2a&quot;);
+
+        // --- Edifícios ---
+        var buildingData = [
+            { x: -16, z: -12, w: 4, h: 8,  d: 4 },
+            { x: -9,  z: -18, w: 5, h: 12, d: 5 },
+            { x: -1,  z: -22, w: 6, h: 16, d: 6 },
+            { x: 8,   z: -16, w: 5, h: 10, d: 5 },
+            { x: 16,  z: -20, w: 4, h: 9,  d: 4 },
+            { x: -22, z: -28, w: 6, h: 14, d: 5 },
+            { x: 12,  z: -32, w: 7, h: 18, d: 6 },
+            { x: -5,  z: -38, w: 8, h: 20, d: 7 },
+            { x: 22,  z: -35, w: 6, h: 15, d: 5 }
+        ];
+
+        var vegMat = new THREE.MeshStandardMaterial({ color: 0x4a8a4a, roughness: 1 });
+        var sideGardenMat = new THREE.MeshStandardMaterial({ color: 0x3a7a3a, roughness: 1 });
+
+        buildingData.forEach(function (data, idx) {
+            var group = new THREE.Group();
+            var bMat = new THREE.MeshStandardMaterial({
+                map: idx % 2 === 0 ? texA : texB,
+                color: 0xffffff,
+                roughness: 0.85
+            });
+            var box = new THREE.Mesh(new THREE.BoxGeometry(data.w, data.h, data.d), bMat);
+            box.position.y = data.h / 2;
+            box.castShadow = true;
+            box.receiveShadow = true;
+            group.add(box);
+
+            var vCount = 3 + Math.floor(Math.random() * 3);
+            for (var k = 0; k &lt; vCount; k++) {
+                var r = 0.6 + Math.random() * 0.8;
+                var v = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), vegMat);
+                v.position.set(
+                    (Math.random() - 0.5) * (data.w - 1.4),
+                    data.h + r * 0.6,
+                    (Math.random() - 0.5) * (data.d - 1.4)
+                );
+                v.castShadow = true;
+                group.add(v);
+                swayObjects.push({
+                    obj: v,
+                    phase: Math.random() * Math.PI * 2,
+                    amp: 0.06,
+                    type: &quot;position&quot;,
+                    baseX: v.position.x,
+                    baseZ: v.position.z
+                });
+            }
+
+            for (var s = 0; s &lt; 2; s++) {
+                var sideH = data.h * (0.2 + Math.random() * 0.5);
+                var sBox = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.3, sideH, data.d * 0.6),
+                    sideGardenMat
+                );
+                sBox.position.set(
+                    data.w / 2 + 0.15,
+                    sideH / 2 + data.h * 0.1 + Math.random() * data.h * 0.2,
+                    (Math.random() - 0.5) * data.d * 0.3
+                );
+                sBox.castShadow = true;
+                group.add(sBox);
+            }
+
+            group.position.set(data.x, 0, data.z);
+            group.rotation.y = (Math.random() - 0.5) * 0.3;
+            scene.add(group);
+        });
+
+        // --- Árvores ---
+        var trunkMat = new THREE.MeshStandardMaterial({ color: 0x5a3a1a, roughness: 1 });
+        var leafMat = new THREE.MeshStandardMaterial({ color: 0x4a8a4a, roughness: 1 });
+
+        function makeTree(x, z, scale) {
+            var g = new THREE.Group();
+            var trunk = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.15 * scale, 0.22 * scale, 1.2 * scale, 6),
+                trunkMat
+            );
+            trunk.position.y = 0.6 * scale;
+            trunk.castShadow = true;
+            g.add(trunk);
+            for (var k = 0; k &lt; 3; k++) {
+                var r = (0.7 + Math.random() * 0.4) * scale;
+                var leaf = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), leafMat);
+                leaf.position.set(
+                    (Math.random() - 0.5) * 0.6 * scale,
+                    (1.2 + k * 0.35 + Math.random() * 0.3) * scale,
+                    (Math.random() - 0.5) * 0.6 * scale
+                );
+                leaf.castShadow = true;
+                g.add(leaf);
+            }
+            g.position.set(x, 0, z);
+            swayObjects.push({
+                obj: g,
+                phase: Math.random() * Math.PI * 2,
+                amp: 0.02,
+                type: &quot;rotation&quot;
+            });
+            return g;
+        }
+
+        var treeTargets = 25;
+        var treeAttempts = 0;
+        var treeCount = 0;
+        while (treeCount &lt; treeTargets &amp;&amp; treeAttempts &lt; 200) {
+            treeAttempts++;
+            var tx = (Math.random() - 0.5) * 60;
+            var tz = -Math.random() * 55 - 5;
+            var tooClose = false;
+            for (var bi = 0; bi &lt; buildingData.length; bi++) {
+                var bd = buildingData[bi];
+                if (Math.abs(tx - bd.x) &lt; bd.w + 1.5 &amp;&amp; Math.abs(tz - bd.z) &lt; bd.d + 1.5) {
+                    tooClose = true; break;
+                }
+            }
+            if (tooClose) { continue; }
+            scene.add(makeTree(tx, tz, 0.9 + Math.random() * 0.6));
+            treeCount++;
+        }
+
+        // --- Painéis solares ---
+        var panelMat = new THREE.MeshStandardMaterial({ color: 0x3a6aaa, roughness: 0.4, metalness: 0.3 });
+        var panelBaseMat = new THREE.MeshStandardMaterial({ color: 0x555555, roughness: 0.8 });
+
+        function makeSolarPanel(x, z) {
+            var g = new THREE.Group();
+            var base = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.1, 1.0), panelBaseMat);
+            base.position.y = 0.05;
+            base.receiveShadow = true;
+            g.add(base);
+            var panel = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 0.9), panelMat);
+            panel.position.set(0, 0.6, 0);
+            panel.rotation.x = -Math.PI / 4;
+            panel.castShadow = true;
+            g.add(panel);
+            var leg1 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.6, 6), panelBaseMat);
+            leg1.position.set(-0.6, 0.3, 0.3);
+            g.add(leg1);
+            var leg2 = leg1.clone();
+            leg2.position.set(0.6, 0.3, 0.3);
+            g.add(leg2);
+            g.position.set(x, 0, z);
+            return g;
+        }
+
+        for (var sp = 0; sp &lt; 3; sp++) {
+            var baseX = -22 + sp * 20;
+            var baseZ = -8 - sp * 4;
+            for (var row = 0; row &lt; 2; row++) {
+                for (var col = 0; col &lt; 3; col++) {
+                    scene.add(makeSolarPanel(baseX + col * 2.0, baseZ - row * 1.4));
+                }
+            }
+        }
+
+        // --- Turbinas eólicas ---
+        var poleMat = new THREE.MeshStandardMaterial({ color: 0xdddddd, roughness: 0.5 });
+        var bladeMat = new THREE.MeshStandardMaterial({ color: 0xf0f0f0, roughness: 0.5 });
+
+        function makeTurbine(x, z, scale) {
+            var g = new THREE.Group();
+            var pole = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.15 * scale, 0.28 * scale, 9 * scale, 8),
+                poleMat
+            );
+            pole.position.y = 4.5 * scale;
+            pole.castShadow = true;
+            g.add(pole);
+
+            var nacelle = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.25 * scale, 0.25 * scale, 0.8 * scale, 8),
+                poleMat
+            );
+            nacelle.rotation.x = Math.PI / 2;
+            nacelle.position.set(0, 9 * scale, 0.2 * scale);
+            g.add(nacelle);
+
+            var rotor = new THREE.Group();
+            rotor.position.set(0, 9 * scale, 0.6 * scale);
+            for (var k = 0; k &lt; 3; k++) {
+                var blade = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.18 * scale, 3 * scale, 0.06 * scale),
+                    bladeMat
+                );
+                blade.position.y = 1.5 * scale;
+                blade.castShadow = true;
+                var holder = new THREE.Group();
+                holder.rotation.z = (k * Math.PI * 2) / 3;
+                holder.add(blade);
+                rotor.add(holder);
+            }
+            g.add(rotor);
+            g.position.set(x, 0, z);
+            turbineBlades.push({ rotor: rotor, speed: 0.6 + Math.random() * 0.8 });
+            return g;
+        }
+
+        [
+            { x: -30, z: -25, s: 1.2 },
+            { x: 28,  z: -22, s: 1.0 },
+            { x: -15, z: -45, s: 1.4 },
+            { x: 22,  z: -48, s: 1.3 }
+        ].forEach(function (p) { scene.add(makeTurbine(p.x, p.z, p.s)); });
+
+        // --- Responsividade ---
+        if (typeof ResizeObserver !== &quot;undefined&quot;) {
+            resizeObserver = new ResizeObserver(handleResize);
+            resizeObserver.observe(container);
+        } else {
+            window.addEventListener(&quot;resize&quot;, handleResize);
+        }
+
+        clock = new THREE.Clock();
+
+        // Primeiro frame explícito
+        renderer.render(scene, camera);
+
+        // Loop principal
+        function animate() {
+            if (disposed) { return; }
+            animationId = requestAnimationFrame(animate);
+
+            var t = clock.getElapsedTime();
+
+            // Parallax da câmara
+            mouseCurrent.x += (mouseTarget.x - mouseCurrent.x) * 0.05;
+            mouseCurrent.y += (mouseTarget.y - mouseCurrent.y) * 0.05;
+            camera.position.x = cameraBasePos.x + mouseCurrent.x * 4;
+            camera.position.y = cameraBasePos.y - mouseCurrent.y * 2;
+            camera.lookAt(0, 3, -10);
+
+            // Pás das turbinas
+            for (var i = 0; i &lt; turbineBlades.length; i++) {
+                var tb = turbineBlades[i];
+                tb.rotor.rotation.z = t * tb.speed;
+            }
+
+            // Balanço subtil
+            for (var j = 0; j &lt; swayObjects.length; j++) {
+                var s = swayObjects[j];
+                if (s.type === &quot;position&quot;) {
+                    s.obj.position.x = s.baseX + Math.sin(t * 0.8 + s.phase) * s.amp;
+                    s.obj.position.z = s.baseZ + Math.cos(t * 0.6 + s.phase) * s.amp;
+                } else {
+                    s.obj.rotation.z = Math.sin(t * 0.8 + s.phase) * s.amp;
+                }
+            }
+
+            renderer.render(scene, camera);
+        }
+        animate();
+    }
+
+    waitForThree();
+});
+&lt;&lt;/script&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="p3_cenarioB" tags="" position="850,425" size="100,100">&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Shrikhand&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+&lt;style&gt;
+#p3-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #0a0a0a;
+    overflow: hidden;
+}
+
+#p3-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#p3-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at 50% 25%,
+        rgba(70, 45, 25, 0.10) 0%,
+        rgba(55, 35, 20, 0.35) 35%,
+        rgba(30, 18, 10, 0.70) 65%,
+        rgba(10, 6, 4, 0.92) 100%
+    );
+}
+
+#p3-text {
+    position: absolute;
+    top: 22%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 850px;
+    text-align: center;
+    font-family: &#39;Caveat&#39;, cursive;
+    font-size: clamp(1.4rem, 3.8vw, 3rem);
+    font-weight: 600;
+    color: rgba(230, 210, 190, 0.92);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.95);
+    line-height: 1.4;
+    white-space: pre-wrap;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#p3-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    animation: p3-blink 0.7s step-end infinite;
+}
+@keyframes p3-blink {
+    50% { opacity: 0; }
+}
+
+#p3-nav {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    z-index: 6;
+}
+#p3-nav.p3-visible {
+    opacity: 1;
+}
+
+#p3-nav .link-internal {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    background: rgba(200, 180, 160, 0.85);
+    color: #1a1a1a;
+    font-family: &#39;Shrikhand&#39;, cursive;
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    text-transform: uppercase;
+    border-radius: 30px;
+    border: 2px solid #4a3a2a;
+    text-decoration: none;
+    pointer-events: none;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+}
+#p3-nav.p3-visible .link-internal {
+    pointer-events: auto;
+}
+#p3-nav .link-internal:hover,
+#p3-nav .link-internal:focus {
+    background: #8a3a2a;
+    color: #f0e0d0;
+    transform: scale(1.06);
+    outline: none;
+}
+&lt;/style&gt;
+
+&lt;div id=&quot;p3-scene&quot;&gt;
+    &lt;video id=&quot;p3-video&quot; autoplay muted loop playsinline preload=&quot;auto&quot;&gt;
+        &lt;source src=&quot;https://videos.pexels.com/video-files/30124649/12919852_1920_1080_30fps.mp4&quot; type=&quot;video/mp4&quot;&gt;
+    &lt;/video&gt;
+    &lt;div id=&quot;p3-overlay&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;p3-text&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;p3-nav&quot;&gt;[[AVANÇAR →-&gt;p4]]&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;&lt;script&gt;&gt;
+$(document).one(&quot;:passageend&quot;, function () {
+    // Limpeza defensiva de execução anterior
+    if (typeof window._p3_cleanup === &quot;function&quot;) {
+        try { window._p3_cleanup(); } catch (e) { console.warn(&quot;[p3_cenarioB] cleanup prévio:&quot;, e); }
+        window._p3_cleanup = null;
+    }
+
+    var scene = document.getElementById(&quot;p3-scene&quot;);
+    var video = document.getElementById(&quot;p3-video&quot;);
+    var textEl = document.getElementById(&quot;p3-text&quot;);
+    var navEl = document.getElementById(&quot;p3-nav&quot;);
+    if (!scene || !video || !textEl || !navEl) { return; }
+
+    var disposed = false;
+    var typewriterTimeout = null;
+    var audioStartTimeout = null;
+    var audioEl = null;
+    var audioUnlockHandler = null;
+
+    // ---------- VÍDEO ----------
+    (function startVideo() {
+        var p = null;
+        try { p = video.play(); } catch (e) { p = null; }
+        if (p &amp;&amp; typeof p.catch === &quot;function&quot;) {
+            p.catch(function () { /* autoplay bloqueado — o vídeo permanece em silêncio */ });
+        }
+    })();
+
+    // ---------- ÁUDIO ----------
+    audioEl = document.createElement(&quot;audio&quot;);
+    audioEl.loop = true;
+    audioEl.volume = 0.3;
+    audioEl.preload = &quot;auto&quot;;
+    audioEl.src = &quot;https://cdn.pixabay.com/download/audio/2026/04/09/audio_c3b2699d2c.mp3&quot;;
+    audioEl.style.display = &quot;none&quot;;
+    audioEl.addEventListener(&quot;error&quot;, function () {
+        console.warn(&quot;[p3_cenarioB] Áudio não carregou a partir do URL fornecido.&quot;);
+    });
+    scene.appendChild(audioEl);
+
+    function detachAudioUnlock() {
+        if (audioUnlockHandler) {
+            document.removeEventListener(&quot;click&quot;, audioUnlockHandler);
+            document.removeEventListener(&quot;touchstart&quot;, audioUnlockHandler);
+            document.removeEventListener(&quot;keydown&quot;, audioUnlockHandler);
+            audioUnlockHandler = null;
+        }
+    }
+
+    function tryPlayAudio() {
+        if (disposed || !audioEl) { return; }
+        var p = null;
+        try { p = audioEl.play(); } catch (e) { p = null; }
+        if (p &amp;&amp; typeof p.catch === &quot;function&quot;) {
+            p.catch(function () {
+                if (disposed || !audioEl) { return; }
+                audioUnlockHandler = function () {
+                    if (disposed || !audioEl) { return; }
+                    try { audioEl.play().catch(function () {}); } catch (e) {}
+                    detachAudioUnlock();
+                };
+                document.addEventListener(&quot;click&quot;, audioUnlockHandler);
+                document.addEventListener(&quot;touchstart&quot;, audioUnlockHandler);
+                document.addEventListener(&quot;keydown&quot;, audioUnlockHandler);
+            });
+        }
+    }
+
+    audioStartTimeout = setTimeout(tryPlayAudio, 800);
+
+    // ---------- TYPEWRITER ----------
+    (function startTypewriter() {
+        var sentences = [
+            &quot;«Neste futuro, o crescimento económico e urbano foi a prioridade.&quot;,
+            &quot;O tempo não pode retroceder.»&quot;
+        ];
+
+        var textNode = document.createTextNode(&quot;&quot;);
+        var cursor = document.createElement(&quot;span&quot;);
+        cursor.id = &quot;p3-cursor&quot;;
+        cursor.textContent = &quot;▌&quot;;
+
+        textEl.textContent = &quot;&quot;;
+        textEl.appendChild(textNode);
+        textEl.appendChild(cursor);
+
+        var buffer = &quot;&quot;;
+        var sIdx = 0;
+        var cIdx = 0;
+
+        function step() {
+            if (disposed) { return; }
+
+            if (sIdx &gt;= sentences.length) {
+                if (cursor.parentNode) { cursor.parentNode.removeChild(cursor); }
+                navEl.classList.add(&quot;p3-visible&quot;);
+                return;
+            }
+
+            var sentence = sentences[sIdx];
+
+            if (cIdx &gt;= sentence.length) {
+                sIdx++;
+                cIdx = 0;
+                if (sIdx &lt; sentences.length) {
+                    buffer += &quot;\n\n&quot;;
+                    textNode.nodeValue = buffer;
+                    typewriterTimeout = setTimeout(step, 800);
+                } else {
+                    step();
+                }
+                return;
+            }
+
+            var ch = sentence.charAt(cIdx);
+            cIdx++;
+            buffer += ch;
+            textNode.nodeValue = buffer;
+
+            var delay = 45;
+            if (&quot;.!?&quot;.indexOf(ch) &gt;= 0) { delay = 400; }
+            else if (&quot;,;:&quot;.indexOf(ch) &gt;= 0) { delay = 200; }
+            else if (ch === &quot;«&quot; || ch === &quot;»&quot;) { delay = 120; }
+
+            typewriterTimeout = setTimeout(step, delay);
+        }
+
+        typewriterTimeout = setTimeout(step, 2200);
+    })();
+
+    // ---------- CLEANUP ----------
+    function cleanup() {
+        if (disposed) { return; }
+        disposed = true;
+
+        if (typewriterTimeout) { clearTimeout(typewriterTimeout); typewriterTimeout = null; }
+        if (audioStartTimeout) { clearTimeout(audioStartTimeout); audioStartTimeout = null; }
+        detachAudioUnlock();
+
+        if (video) {
+            try {
+                video.pause();
+                var sources = video.querySelectorAll(&quot;source&quot;);
+                for (var i = 0; i &lt; sources.length; i++) { sources[i].remove(); }
+                video.removeAttribute(&quot;src&quot;);
+                video.load();
+            } catch (e) {}
+        }
+
+        if (audioEl) {
+            try {
+                audioEl.pause();
+                audioEl.removeAttribute(&quot;src&quot;);
+                audioEl.load();
+            } catch (e) {}
+            if (audioEl.parentNode) { audioEl.parentNode.removeChild(audioEl); }
+            audioEl = null;
+        }
+
+        if (window._p3_cleanup === cleanup) { window._p3_cleanup = null; }
+    }
+
+    window._p3_cleanup = cleanup;
+    $(document).one(&quot;:passagestart.p3scenario&quot;, cleanup);
+});
+&lt;&lt;/script&gt;&gt;</tw-passagedata><tw-passagedata pid="4" name="p4" tags="" position="750,575" size="100,100">&lt;style&gt;
+@import url(&#39;https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&amp;display=swap&#39;);
+@import url(&#39;https://fonts.googleapis.com/css2?family=Shrikhand&amp;display=swap&#39;);
+
+/* ----- Modo imersivo (só enquanto body.p4-immersive) ----- */
+body.p4-immersive { overflow: hidden; }
+body.p4-immersive #ui-bar { display: none; }
+body.p4-immersive #story { margin-left: 0; }
+body.p4-immersive #passages { margin: 0; padding: 0; max-width: none; }
+
+/* ----- Cena ----- */
+#p4-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    background: #000814;
+}
+#p4-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+#p4-bg-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at 50% 45%,
+        rgba(8, 20, 40, 0.35) 0%,
+        rgba(5, 12, 25, 0.72) 50%,
+        rgba(2, 6, 14, 0.92) 80%,
+        rgba(0, 0, 0, 0.97) 100%
+    );
+}
+
+/* ----- Composição central ----- */
+#p4-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    box-sizing: border-box;
+    text-align: center;
+    gap: 1rem;
+}
+
+.p4-line {
+    font-family: &#39;Fredoka&#39;, sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.1rem, 2.4vw, 1.75rem);
+    line-height: 1.5;
+    color: #eaf2ff;
+    max-width: 900px;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9),
+                 0 0 22px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transform: translateY(16px);
+    animation: p4FadeUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.p4-line:nth-child(1) { animation-delay: 0.6s; }
+.p4-line:nth-child(2) { animation-delay: 2.0s; }
+.p4-line:nth-child(3) { animation-delay: 3.4s; }
+
+.p4-question {
+    font-family: &#39;Shrikhand&#39;, cursive;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 4.6vw, 3.4rem);
+    line-height: 1.15;
+    color: #FFE600;
+    margin: 2rem 0 0.5rem 0;
+    max-width: 900px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9),
+                 0 0 40px rgba(255, 210, 0, 0.25);
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+    animation: p4QuestionIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 5.0s forwards;
+}
+
+@keyframes p4FadeUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes p4QuestionIn {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ----- Botões (todos com fundo amarelo) ----- */
+.p4-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: p4FadeUp 1s ease 6.4s forwards;
+}
+.p4-buttons a.link-internal {
+    display: inline-block;
+    padding: 0.9rem 1.6rem;
+    font-family: &#39;Shrikhand&#39;, cursive;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    color: #034325;
+    background: #FFC700;
+    border: 2px solid #b58a00;
+    border-radius: 30px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease, background 0.25s ease,
+                color 0.25s ease, border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+.p4-buttons a.link-internal:hover {
+    background: #FFE04D;
+    color: #022a17;
+    border-color: #FFC700;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(255, 199, 0, 0.55);
+}
+.p4-buttons a.link-internal:focus-visible {
+    outline: 2px solid #FFE600;
+    outline-offset: 3px;
+}
+&lt;/style&gt;
+
+&lt;div id=&quot;p4-scene&quot;&gt;
+    &lt;video id=&quot;p4-bg-video&quot; autoplay muted loop playsinline preload=&quot;auto&quot;&gt;
+        &lt;source src=&quot;https://cdn.pixabay.com/video/2019/04/16/22895-331627917_medium.mp4&quot; type=&quot;video/mp4&quot;&gt;
+    &lt;/video&gt;
+    &lt;div id=&quot;p4-bg-overlay&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;p4-content&quot;&gt;
+        &lt;p class=&quot;p4-line&quot;&gt;Nenhum destes futuros é inevitável.&lt;/p&gt;
+        &lt;p class=&quot;p4-line&quot;&gt;Ambos representam possibilidades plausíveis.&lt;/p&gt;
+        &lt;p class=&quot;p4-line&quot;&gt;As decisões que tomamos hoje influenciam o mundo em que viveremos amanhã.&lt;/p&gt;
+
+        &lt;h2 class=&quot;p4-question&quot;&gt;Que futuro queres construir?&lt;/h2&gt;
+
+        &lt;div class=&quot;p4-buttons&quot;&gt;
+            [[🌿 O Futuro Regenerativo-&gt;p2_cenarioA]]
+            [[🏗️ O Futuro Intensivo-&gt;p3_cenarioB]]
+            [[🔄 Recomeçar Jornada-&gt;p1]]
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;&lt;script&gt;&gt;
+$(document).one(&quot;:passageend&quot;, function () {
+    var video = document.getElementById(&quot;p4-bg-video&quot;);
+
+    document.body.classList.add(&quot;p4-immersive&quot;);
+
+    if (video) {
+        var vp = video.play();
+        if (vp &amp;&amp; typeof vp.catch === &quot;function&quot;) {
+            vp.catch(function () { /* autoplay bloqueado — ignora */ });
+        }
+    }
+
+    $(document).one(&quot;:passagestart.p4&quot;, function () {
+        document.body.classList.remove(&quot;p4-immersive&quot;);
+        var v = document.getElementById(&quot;p4-bg-video&quot;);
+        if (v) { try { v.pause(); } catch (e) {} }
+    });
+});
+&lt;&lt;/script&gt;&gt;</tw-passagedata></tw-storydata>
+
+<tw-storydata name="Estrutura ramificada1" startnode="" creator="Twine" creator-version="2.12.1" format="SugarCube" format-version="2.37.3" ifid="8F4B3C2A-1D5E-4A7B-9C6D-2E8F0A1B3C4D" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css"></style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="p1" tags="" position="100,250" size="100,100">[[p2_cenarioA]]
+[[p3_cenarioB]]</tw-passagedata><tw-passagedata pid="2" name="p2_cenarioA" tags="" position="300,60" size="100,100">&lt;style&gt;
+#p1-scene {
+  position: fixed; top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #120d08;
+  overflow: hidden;
+  z-index: 10;
+}
+#p1-scene canvas { display: block; }
+body.p1-active { overflow: hidden; }
+
+#p1-choices {
+  position: fixed;
+  bottom: 28px; left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  z-index: 30;
+  pointer-events: none;
+  flex-wrap: wrap;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+#p1-choices span { display: inline-block; pointer-events: auto; }
+#p1-choices a.link-internal,
+#p1-choices a {
+  display: inline-block;
+  padding: 12px 26px;
+  background: rgba(20, 15, 10, 0.88);
+  color: #f0dcc0 !important;
+  border: 1px solid rgba(240, 220, 192, 0.45);
+  border-radius: 3px;
+  text-decoration: none !important;
+  font-family: Georgia, &#39;Times New Roman&#39;, serif;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, border-color 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+#p1-choices a:hover {
+  background: rgba(60, 40, 25, 0.95);
+  border-color: rgba(240, 220, 192, 0.85);
+}
+
+#p1-audio-hint {
+  position: fixed;
+  top: 20px; left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  background: rgba(20, 15, 10, 0.82);
+  color: #f0dcc0;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  border-radius: 3px;
+  z-index: 35;
+  cursor: pointer;
+  pointer-events: auto;
+  border: 1px solid rgba(240, 220, 192, 0.3);
+  letter-spacing: 0.5px;
+}
+#p1-audio-hint.hidden { display: none; }
+
+#p1-journal-modal {
+  position: fixed; top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: rgba(8, 6, 3, 0.88);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 25;
+  padding: 20px;
+  box-sizing: border-box;
+}
+#p1-journal-modal.active { display: flex; }
+#p1-journal-paper {
+  background: #ece0c8;
+  padding: 45px 55px;
+  max-width: 700px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.75);
+  font-family: Georgia, &#39;Times New Roman&#39;, serif;
+  color: #1a1612;
+  box-sizing: border-box;
+}
+#p1-journal-paper .kicker {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  border-top: 3px solid #1a1612;
+  border-bottom: 1px solid #1a1612;
+  padding: 7px 0;
+  margin-bottom: 18px;
+  font-weight: bold;
+}
+#p1-journal-paper h1 {
+  font-size: 32px;
+  line-height: 1.15;
+  margin: 0 0 20px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+#p1-journal-close {
+  display: block;
+  margin-top: 24px;
+  padding: 9px 20px;
+  background: #1a1612;
+  color: #ece0c8;
+  border: none;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+#p1-journal-close:hover { background: #3a2f25; }
+
+@media (max-width: 600px) {
+  #p1-choices { bottom: 16px; gap: 12px; }
+  #p1-choices a { padding: 10px 16px; font-size: 13px; }
+  #p1-journal-paper { padding: 28px 24px; }
+  #p1-journal-paper h1 { font-size: 24px; }
+}
+</tw-passagedata><tw-passagedata pid="3" name="p3_cenarioB" tags="" position="275,475" size="100,100">[[p4]]</tw-passagedata><tw-passagedata pid="4" name="p4" tags="" position="475,250" size="100,100">[[p1]]
+[[p2_cenarioA]]
+[[p3_cenarioB]]</tw-passagedata></tw-storydata>
+
+<tw-storydata name="Estrutura exploratória" startnode="" creator="Twine" creator-version="2.12.1" format="SugarCube" format-version="2.37.3" ifid="A7C2E9D4-5B1F-4C8A-9E3D-6F0B2A4C8D1E" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css"></style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="p1" tags="" position="600,275" size="100,100">[[p2]]
+[[p3]]
+[[p4]]
+[[p5]]
+[[p6]]</tw-passagedata><tw-passagedata pid="2" name="p2" tags="" position="300,80" size="100,100">[[p1]]
+[[p3]]
+[[p4]]</tw-passagedata><tw-passagedata pid="3" name="p3" tags="" position="850,75" size="100,100">[[p1]]
+[[p2]]
+[[p5]]</tw-passagedata><tw-passagedata pid="4" name="p4" tags="" position="325,275" size="100,100">[[p1]]
+[[p2]]
+[[p6]]</tw-passagedata><tw-passagedata pid="5" name="p5" tags="" position="850,575" size="100,100">[[p1]]
+[[p3]]
+[[p6]]</tw-passagedata><tw-passagedata pid="6" name="p6" tags="" position="325,575" size="100,100">[[p1]]
+[[p4]]
+[[p5]]</tw-passagedata></tw-storydata>
+
